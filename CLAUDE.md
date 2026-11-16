@@ -1,7 +1,7 @@
 # AI 코딩 요금제 계산기
 
 hgko-dev.tistory.com 블로그용 무료 웹 도구. 개인 탭은 Pro·Max 요금제를 추천하고, 팀·회사 탭은 도입 비용을 월·연 단위로 비교한다.
-Astro 7 + Preact(compat, React 문법 그대로) 정적 사이트(계산기만 아일랜드). 배포 주소는 https://hgko1207.github.io/ai-cost-calc/
+Astro 7 + Preact(compat, React 문법 그대로) 정적 사이트(계산기만 아일랜드). 배포 주소는 https://calc.hgko.dev/ (GitHub Pages 커스텀 도메인, 예전 github.io 주소는 넘어옴)
 
 ## 소통
 - 사용자에게 보이는 **모든 글은 한국어**로 쓴다: 최종 답변뿐 아니라 **작업 중간 진행 메시지(도구 실행 사이에 쓰는 한두 줄)**, 질문, 보고까지 전부. 서브에이전트 보고·스킬 문서·도구 결과가 영어여도 마찬가지다. 코드, 식별자, 명령어는 원문 그대로 둔다.
@@ -46,7 +46,7 @@ Astro 7 + Preact(compat, React 문법 그대로) 정적 사이트(계산기만 �
 - 글자색은 WCAG AA(본문 4.5:1)를 지킨다. 상태 글자는 `--positive-text` 등 진한 토큰을 쓴다.
 - 공유 URL: 한 페이지에 계산기가 여럿이므로 `replaceOwnParams`로 **자기 키만** 바꾼다. 새 키는 기존 키와 겹치지 않게 짓고 docs/maintaining.md의 URL 파라미터 표에 추가한다.
 - 디자인은 원티드 디자인 시스템(Montage) 토큰을 따른다(`src/styles/global.css`의 `:root`). 색은 토큰 변수만 쓰고 다크 모드 값도 함께 넣는다.
-- 경로는 `/ai-cost-calc/` 하위다. 링크·에셋은 `import.meta.env.BASE_URL`을 기준으로 만든다.
+- 경로는 루트(`/`)다. 링크·에셋은 `import.meta.env.BASE_URL`을 기준으로 만든다.
 - 방문 측정은 GoatCounter(`src/layouts/Base.astro` 하단, 사이트 코드 `hgko-calc`)다.
   - 아래 두 설정은 유지한다.
     - `allow_frame: true`: 블로그 iframe 안에서도 센다.

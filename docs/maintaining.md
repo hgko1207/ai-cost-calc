@@ -91,7 +91,8 @@
 
 ## 배포: GitHub Pages (현재 사용 중, 무료)
 
-- 주소: https://hgko1207.github.io/ai-cost-calc/
+- 주소: https://calc.hgko.dev/ (2026-11-16 커스텀 도메인. 저장소 Settings → Pages의 Custom domain, Cloudflare DNS에 `calc` CNAME → `hgko1207.github.io`, 프록시 끔)
+- 예전 주소 https://hgko1207.github.io/ai-cost-calc/ 는 GitHub가 새 주소로 넘긴다.
 - `main` 브랜치에 푸시하면 `.github/workflows/deploy.yml`이 테스트 → 빌드 → 배포를 자동으로 한다.
 - 진행 상황: 저장소의 Actions 탭, 또는 `gh run watch`
 
@@ -107,7 +108,7 @@
 ## 방문 측정 (GoatCounter, 쿠키 없음)
 
 - 집계 화면: https://hgko-calc.goatcounter.com (코드는 `src/layouts/Base.astro` 하단)
-- 페이지는 쿼리 없이 경로로 센다. 블로그 iframe 안의 계산기는 `/ai-cost-calc/personal/ (삽입)`처럼 따로 보이고, 어느 글에서 왔는지는 Top referrers에 나온다.
+- 페이지는 쿼리 없이 경로로 센다. 블로그 iframe 안의 계산기는 `/personal/ (삽입)`처럼(2026-11-16 전 기록은 앞에 `/ai-cost-calc`가 붙음) 따로 보이고, 어느 글에서 왔는지는 Top referrers에 나온다.
 - 이벤트(`src/lib/track.ts`, iframe 안이면 이름 끝에 "(삽입)"):
 
 | 이벤트 | 위치 |

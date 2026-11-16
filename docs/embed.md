@@ -7,11 +7,11 @@
 계산기가 내용 높이를 알려 주고, 아래 `<script>`가 iframe 높이를 맞춘다. 결과가 바뀌어 길이가 달라져도 잘리거나 빈 공간이 생기지 않는다.
 
 ```html
-<iframe class="aicalc" src="https://hgko1207.github.io/ai-cost-calc/personal/?embed=1"
+<iframe class="aicalc" src="https://calc.hgko.dev/personal/?embed=1"
         style="width:100%;height:1400px;border:0" loading="lazy" title="AI 코딩 요금제 계산기"></iframe>
 <script>
 addEventListener('message', function (e) {
-  if (e.origin !== 'https://hgko1207.github.io' || !e.data || e.data.type !== 'aicalc:height') return;
+  if (e.origin !== 'https://calc.hgko.dev' || !e.data || e.data.type !== 'aicalc:height') return;
   document.querySelectorAll('iframe.aicalc').forEach(function (f) {
     if (f.contentWindow === e.source) f.style.height = e.data.height + 'px';
   });
@@ -33,7 +33,7 @@ addEventListener('message', function (e) {
 | [GPT-6 Astra vs Claude Fable 5.1](https://hgko-dev.tistory.com/620) | `personal/?embed=1&t=codex` | Codex 기준 |
 | 회사 도입 글 (새로 쓸 때) | `team/?embed=1` | 팀·회사 예산표, 10명 기본 |
 
-주소 앞부분은 항상 `https://hgko1207.github.io/ai-cost-calc/` 이다. 다른 값은 [운영 가이드](maintaining.md)의 "URL 파라미터" 표를 참고한다.
+주소 앞부분은 항상 `https://calc.hgko.dev/` 이다. 2026-11-16 전에 넣은 글은 `hgko1207.github.io/ai-cost-calc/` 주소와 `e.origin` 검사를 이 주소로 바꿔야 자동 높이가 동작한다(안 바꾸면 고정 높이로 보인다). 다른 값은 [운영 가이드](maintaining.md)의 "URL 파라미터" 표를 참고한다.
 
 ## 3. 삽입 모드에서 달라지는 것
 
@@ -47,7 +47,7 @@ addEventListener('message', function (e) {
 계산기는 GoatCounter로 방문을 센다(쿠키 없음). 집계 화면: https://hgko-calc.goatcounter.com
 
 - 글 안에 넣은 계산기도 집계된다. **Pages**에서 경로 끝에 "(삽입)"이 붙은 줄이 블로그 글 안에서 본 수다.
-  - 예: `/ai-cost-calc/personal/ (삽입)`, `/ai-cost-calc/team/ (삽입)`
+  - 예: `/personal/ (삽입)`, `/team/ (삽입)`. 2026-11-16 전 기록은 `/ai-cost-calc/personal/ (삽입)`처럼 앞에 `/ai-cost-calc`가 붙어 있다.
 - 어느 글에서 봤는지는 **Top referrers**에 글 주소(예: `hgko-dev.tistory.com/572`)로 나온다.
   - 티스토리 글에 `<meta name="referrer" content="always">`가 있어 글 주소 전체가 넘어온다(2026.10.7 확인). iframe 코드에 `referrerpolicy`를 따로 넣지 않는다.
 - 글 안에서 누른 버튼도 이름 끝에 "(삽입)"이 붙어 따로 센다.
