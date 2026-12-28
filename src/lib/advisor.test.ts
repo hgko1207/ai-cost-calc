@@ -51,7 +51,7 @@ describe('advise', () => {
     expect(a.reason).toBe('upgrade-top');
   });
 
-  // 손계산: 에이전트 작업 1시간분 API 월 비용(Opus 5.5, 22일) = 캐시 읽기 102.3M×$0.2 + 캐시 쓰기 7.7M×$5 + 출력 0.352M×$20 = $66
+  // 손계산: 에이전트 작업 1시간분 API 월 비용(Opus 5.6, 22일) = 캐시 읽기 102.3M×$0.2 + 캐시 쓰기 7.7M×$5 + 출력 0.352M×$20 = $66
   it('API가 조금만 싸면 구독을 추천한다 (같이 코딩 3시간: API ₩138,600 vs Max 5x ₩140,000, 1% 차이)', () => {
     const a = run({ hours: 3, modeId: 'pair' });
     expect(a.api.krw).toBeCloseTo(138_600, 0);
@@ -112,7 +112,7 @@ describe('advise', () => {
   });
 
   it('API 환산 비용은 실측 기반 시간당 토큰으로 계산한다', () => {
-    // 하루 5.5시간 에이전트 = 입력 27.5M/일 → Opus 5.5 월 약 $364
+    // 하루 5.5시간 에이전트 = 입력 27.5M/일 → Opus 5.6 월 약 $364
     const a = run({ hours: 5.5, modeId: 'agent' });
     expect(a.api.usd).toBeGreaterThan(350);
     expect(a.api.usd).toBeLessThan(380);

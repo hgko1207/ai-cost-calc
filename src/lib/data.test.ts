@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { planAgentHours } from './advisor';
-import { advisor, parseTeam, prices, team } from './data';
+import { advisor, applyNextPrices, parseTeam, prices, team } from './data';
 import teamJson from '../data/team.json';
 
 describe('데이터 검증', () => {
@@ -23,9 +23,13 @@ describe('데이터 검증', () => {
     expect(() => parseTeam(bad)).toThrow();
   });
 
-  it('종료·가격 변경 예정일은 날짜 형식이다', () => {
-    for (const m of prices.models) if (m.retiresAt) expect(m.retiresAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(prices.models.find((m) => m.id === 'gemini-3-8-flash')!.priceChangesAt).toBe('2027-01-01');
+  it('발표된 다음 단가는 적용일 전날까지 예고만 하고, 적용일부터 지금 단가가 된다', () => {
+    const now = { input: 0.75, cacheWrite: 0.75, cacheRead: 0.075, output: 3.75 };
+    const next = { input: 1.5, cacheWrite: 1.5, cacheRead: 0.15, output: 7.5 };
+    const models = [{ ...prices.models[0], prices: now, nextPrices: { from: '2027-01-01', prices: next } }];
+    expect(applyNextPrices(models, '2026-12-31')[0]).toMatchObject({ prices: now, nextPrices: { from: '2027-01-01' } });
+    expect(applyNextPrices(models, '2027-01-01')[0]).toMatchObject({ prices: next, nextPrices: undefined });
+    expect(applyNextPrices([prices.models[0]], '2027-01-01')).toEqual([prices.models[0]]); // 예고가 없으면 그대로
   });
 
   it('기본 모델로 쓰는 모델은 종료 예정이 아니다', () => {

@@ -64,10 +64,10 @@ describe('evaluateTeam', () => {
     ];
     const b = opt(run({ toolId: 'codex', groups, vat: true }), 'chatgpt-business');
     expect(b.hasOverage).toBe(true);
-    // 가격 페이지가 달러로만 표시(2026-10-23) → Standard 연간 $20 × 1,400원 × 부가세 1.1, 한도 안
-    expect(b.lines.find((l) => l.typeId === 'normal')!.unitKrw).toBeCloseTo(20 * 1400 * 1.1);
+    expect(b.lines.find((l) => l.typeId === 'normal')!.unitKrw).toBe(28_900); // Standard 연간 공식 원화가(부가세 포함), 한도 안
+    // 부가세 별도 기준이면 공식 원화가도 1.1로 나눠 달러 환산값과 기준을 맞춘다
     const bNoVat = opt(run({ toolId: 'codex', groups, vat: false }), 'chatgpt-business');
-    expect(bNoVat.lines.find((l) => l.typeId === 'normal')!.unitKrw).toBeCloseTo(20 * 1400);
+    expect(bNoVat.lines.find((l) => l.typeId === 'normal')!.unitKrw).toBeCloseTo(28_900 / 1.1);
     // 많이 쓰는 사람(환산 7시간)은 Premium 좌석(Standard의 5배 = 6시간) + 넘는 1시간 추가 비용
     const heavy = b.lines.find((l) => l.typeId === 'heavy')!;
     expect(heavy.choice).toBe('Premium 좌석');
@@ -149,13 +149,20 @@ describe('evaluateTeam', () => {
       expect(c.annualDiff).toBeCloseTo(c.monthlyDiff * 12);
     });
 
-    it('추천이 개인 구독이면 가장 싼 팀 요금제와 비교해 "얼마 더 드는지"를 보여 준다 (Codex)', () => {
+    it('Codex 연간 결제는 Business가 개인 구독보다 싸다', () => {
       const r = run({ toolId: 'codex' });
+      expect(r.recommended?.option.id).toBe('chatgpt-business');
+      // 넘는 시간은 양쪽이 같으므로 좌석 값 차이만 남는다: Plus − Standard ₩100 × 8명, Pro 100 − Premium ₩14,500 × 2명 (부가세 별도)
+      expect(compareAlternative(r)!.monthlyDiff).toBeCloseTo((100 * 8 + 14_500 * 2) / 1.1);
+    });
+
+    it('추천이 개인 구독이면 가장 싼 팀 요금제와 비교해 "얼마 더 드는지"를 보여 준다 (Codex 월간 결제)', () => {
+      const r = run({ toolId: 'codex', billing: 'monthly' });
       expect(r.recommended?.option.kind).toBe('individual');
       const c = compareAlternative(r)!;
       expect(c.kind).toBe('vs-team');
       expect(c.alt.option.id).toBe('chatgpt-business');
-      expect(c.monthlyDiff).toBeGreaterThan(0);
+      expect(c.monthlyDiff).toBeCloseTo(((36_100 - 29_000) * 8 + (180_500 - 159_000) * 2) / 1.1);
     });
 
     it('Gemini처럼 개인 구독 방식이 없으면 null', () => {

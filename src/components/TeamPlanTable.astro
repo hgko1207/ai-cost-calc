@@ -19,7 +19,7 @@ const rows = team.tools.flatMap((tool) =>
         annual: s.annualKrw ? krw(s.annualKrw) : usd(s.annualUsd),
         annualSub: s.annualKrw ? usd(s.annualUsd) : undefined,
         // 최소 인원을 공식 페이지에 적지 않은 요금제는 team.json에 1로 둔다
-        minSeats: o.minSeats > 1 ? `${o.minSeats}명` : '표기 없음',
+        minSeats: o.minSeats > 1 || o.maxSeats ? `${o.minSeats}명` : '표기 없음',
         ended: o.salesEnded?.date,
         limit: s.limitNote,
         features: yesFeatures(o.checks),

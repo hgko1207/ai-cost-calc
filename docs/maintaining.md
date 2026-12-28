@@ -10,7 +10,8 @@
    - `updatedAt`: 페이지에 표시되는 기준일
    - `models[]`: 단가는 모두 USD / 100만 토큰. `longContext`는 할증 구간이 있는 모델만(예: GPT 272K 초과, Haiku 5.5 질문 10만 토큰 초과).
    - `retiresAt`(종료 예정일)은 회사가 **종료를 발표한 날짜만** 넣는다. Claude는 [모델 폐기 페이지](https://platform.claude.com/docs/en/about-claude/model-deprecations)에서 상태가 "Deprecated"이고 "Retirement date"가 정해진 경우다. "Not sooner than ○○"은 그 날짜 전에는 종료하지 않는다는 최소 보장이라 종료일이 아니다(2026-10-23 Haiku 4.5를 잘못 표시했다가 바로잡음).
-   - 캐시 읽기 단가는 모델마다 비율이 다르다(Claude 기본 0.1배, Fable 5.1 0.025배, Opus·Sonnet 5.5 0.05배). 입력 단가에 비율을 곱해 추정하지 말고 요금표 값을 그대로 옮긴다.
+   - `nextPrices`(다음 단가)는 회사가 발표한 가격 변경이 있을 때 적용일(`from`)과 새 단가를 넣는다. 사이트를 매일 다시 빌드하므로 그날부터 저절로 새 단가로 바뀌고, 그 전에는 가격표에 "○○부터 …"로 안내된다. 다음 점검 때 `prices`로 옮기고 `nextPrices`를 지운다. 바뀔 가격을 `note`에 글로만 적어 두지 않는다(2026-12-01 Argon 인상이 4주 동안 반영되지 않았던 원인).
+   - 캐시 읽기 단가는 모델마다 비율이 다르다(Claude 기본 0.1배, Fable 5.2 0.025배, Opus·Sonnet 5.6 0.05배). 입력 단가에 비율을 곱해 추정하지 말고 요금표 값을 그대로 옮긴다.
    - `plans[]`: `krwMonthly`는 공식 원화가(부가세 포함 표시)가 있을 때만, 없으면 `null`(USD × 환율로 계산).
    - 요금제별 사용 한도(하루 감당 시간)는 `advisor.json`에만 둔다. 토큰 계산기·팀 계산기도 이 값을 쓴다.
    - 항목마다 `sourceUrl`, `verifiedAt` 갱신
@@ -38,7 +39,7 @@
 ## 월간 가격 점검 (자동)
 
 - `.github/workflows/price-check.yml`이 매월 1일 "가격 점검 YYYY-MM" 이슈를 만든다.
-  - 다가오는 종료·가격 변경일(`retiresAt`, `priceChangesAt`), 깨지거나 바뀐 출처 링크, 항목별 체크리스트(확인일 35일 초과는 "오래됨")
+  - 다가오는 종료·가격 변경일(`retiresAt`, `nextPrices.from`), 깨지거나 바뀐 출처 링크, 항목별 체크리스트(확인일 35일 초과는 "오래됨")
   - 봇을 막는 사이트(chatgpt.com 등)는 "자동 확인 불가(직접 확인)"로 표시된다.
 - 로컬에서 미리 보기: `node scripts/price-check.ts`
 - 수동 실행: GitHub Actions → 월간 가격 점검 → Run workflow (`dry_run` 끄면 이슈 생성)
@@ -73,7 +74,7 @@
 | 키 | 의미 | 예 |
 |---|---|---|
 | `p` | 프리셋 (`light`, `daily`, `heavy`, `custom`) | `?p=heavy` |
-| `m` | 비교 기준 모델 id | `&m=gpt-6-astra` |
+| `m` | 비교 기준 모델 id | `&m=gpt-6-3-astra` |
 | `in` / `out` / `d` | 하루 입력(M) / 하루 출력(K) / 월 작업일 | `&in=40` |
 | `cr` / `cw` / `ctx` | 캐시 읽기% / 캐시 쓰기% / 평균 컨텍스트(K) | |
 | `fx` / `vat` / `cap` | 환율 / 부가세(기본 포함, `vat=0`이면 별도) / 구독 한도 배율 | |

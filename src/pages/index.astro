@@ -24,7 +24,7 @@ const PERSONAL_KEYS = ['t', 'h', 'u', 'c', 'f', 'wd', ...CALC_KEYS];
 const TEAM_KEYS = ['tt', 'b', 'twd', 'hc', 'nc', 'hh', 'nh', 'lc', 'lh'];
 
 // 가격 보드: 회사별 대표 모델(최상위·주력)만
-const boardIds = ['fable-5-1', 'opus-5-5', 'sonnet-5-5', 'gpt-6-astra', 'gpt-6-1-sol', 'gemini-3-1-pro', 'gemini-3-8-flash'];
+const boardIds = ['fable-5-2', 'opus-5-6', 'sonnet-5-6', 'gpt-6-3-astra', 'gpt-6-2-sol', 'gemini-4-carbon', 'gemini-3-8-flash'];
 const board = boardIds.map((id) => prices.models.find((m) => m.id === id)!).filter(Boolean);
 const vendorName = (id: string) => prices.vendors.find((v) => v.id === id)?.name ?? id;
 const fmtDate = (d: string) => d.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/, '$1.$2.$3');
@@ -102,7 +102,10 @@ const withUtm = (url: string) => {
                   <td class="num">{usd(m.prices.output)}</td>
                   <td class="num">{usd(m.prices.cacheRead)}</td>
                   <td>
-                    {m.priceChangesAt && <span class="pill warn-pill">{fmtDate(m.priceChangesAt)} 가격 변경</span>}
+                    {/* 이 표에 보이는 단가가 바뀔 때만 (캐시 쓰기만 바뀌는 모델은 가격표에서 안내) */}
+                    {m.nextPrices && m.nextPrices.prices.input !== m.prices.input && (
+                      <span class="pill warn-pill">{fmtDate(m.nextPrices.from)} 가격 변경</span>
+                    )}
                     {m.longContext && <span class="pill">{m.longContext.thresholdK}K 초과 할증</span>}
                   </td>
                 </tr>
