@@ -55,7 +55,7 @@
       "id": "claude-code",
       "name": "Claude Code",
       "vendor": "anthropic",
-      "defaultModel": "opus-5-5",
+      "defaultModel": "opus-5-6",
       "confidence": "high",
       "basis": "운영자 1명이 82일 동안 Claude Code를 쓴 기록 기준: Max(구 Max 5x)로 에이전트에게 맡기는 작업을 하루 5~6시간 하면 5시간 한도에 자주 걸렸습니다. Pro는 그 1/5, Ultra(구 Max 20x)는 공식 주간 사용량(Pro의 10배)에 맞춰 Max의 2배로 계산했습니다.",
       "plans": [
@@ -77,7 +77,7 @@
       "id": "codex",
       "name": "Codex",
       "vendor": "openai",
-      "defaultModel": "gpt-6-1-sol",
+      "defaultModel": "gpt-6-2-sol",
       "confidence": "low",
       "basis": "Codex는 실사용 기록이 없어, 같은 가격대의 Claude 요금제와 비슷하다고 가정한 참고값입니다.",
       "plans": [

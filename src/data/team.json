@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-06",
+  "updatedAt": "2026-12-28",
   "defaultWorkDays": 22,
   "userTypes": [
     {
@@ -24,7 +24,7 @@
       "id": "claude-code",
       "name": "Claude Code",
       "vendor": "anthropic",
-      "defaultModel": "opus-5-5",
+      "defaultModel": "opus-5-6",
       "overageNote": "한도를 넘는 사용량은 관리자가 허용하면 API 요금으로 추가 결제",
       "options": [
         {
@@ -169,7 +169,7 @@
       "id": "codex",
       "name": "Codex (ChatGPT)",
       "vendor": "openai",
-      "defaultModel": "gpt-6-1-sol",
+      "defaultModel": "gpt-6-2-sol",
       "overageNote": "한도를 넘는 사용량은 워크스페이스 크레딧으로 추가 결제 (크레딧 단가 비공개, API 요금으로 근사)",
       "options": [
         {
@@ -177,13 +177,16 @@
           "kind": "seats",
           "name": "ChatGPT Business",
           "summary": "좌석제. ChatGPT·Codex 포함, Standard·Premium 좌석을 섞어 살 수 있음",
-          "minSeats": 2,
+          "minSeats": 1,
+          "maxSeats": 200,
           "seats": [
             {
               "id": "standard",
               "name": "Standard 좌석",
               "monthlyUsd": 25,
               "annualUsd": 20,
+              "monthlyKrw": 36100,
+              "annualKrw": 28900,
               "agentHours": 1.2,
               "basis": "개인 Plus와 같은 수준 (공식)",
               "limitNote": "개인 Plus와 같은 수준 (5시간 단위 + 주간 한도)"
@@ -193,6 +196,8 @@
               "name": "Premium 좌석",
               "monthlyUsd": 125,
               "annualUsd": 100,
+              "monthlyKrw": 180500,
+              "annualKrw": 144500,
               "agentHours": 6.0,
               "basis": "Standard 좌석의 5배 (공식 배수, 시간은 Standard 추정치 × 5)",
               "limitNote": "Standard 대비 사용량 5배, 5시간 단위 제한 없음"
@@ -282,12 +287,12 @@
           "summary": "좌석제 + 1인당 월 $10 사용 크레딧(팀 공동, 1주 단위). 넘는 사용량은 API 요금. Antigravity 포함",
           "minSeats": 1,
           "maxSeats": 1000,
-          "seatMonthlyUsd": 30,
+          "seatMonthlyUsd": 35,
           "seatAnnualUsd": 30,
           "seatPriceFrom": true,
           "includedCreditUsd": 10,
           "limitNote": "1인 월 $10 크레딧(팀 공동, 1주 단위), 넘으면 API 요금",
-          "notice": "좌석 가격은 공식 최저가(\"월 $30부터\") 기준이라 실제 견적은 더 높을 수 있어요. Antigravity는 청구서 결제 계정이나 선불 크레딧을 충전한 온라인 결제 계정으로 쓸 수 있고, 사람별 사용 한도는 아직 없어요(프로젝트 단위 지출 상한만).",
+          "notice": "좌석 가격은 공식 최저가(연간 월 $30, 월간 $35부터) 기준이라 실제 견적은 더 높을 수 있어요. Antigravity는 청구서 결제 계정이나 선불 크레딧을 충전한 온라인 결제 계정으로 쓸 수 있어요. 200명까지 쓰는 Gemini Team(좌석 연간 월 $20, 월간 $25부터)도 나왔지만, 사용 한도가 숫자로 공개되지 않아 비교에 넣지 않았어요.",
           "sourceUrl": "https://antigravity.google/pricing",
           "checks": {
             "no-training": {
@@ -304,9 +309,9 @@
               "note": "관리 콘솔·Cloud 결제"
             },
             "spend-limits": {
-              "value": "no",
+              "value": "yes",
               "sourceUrl": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage?hl=ko",
-              "note": "프로젝트 단위 월 지출 상한만"
+              "note": "모두에게 같은 한도 적용"
             }
           },
           "highlights": [

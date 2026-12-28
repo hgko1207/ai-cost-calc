@@ -28,12 +28,12 @@ describe('월간 가격 점검', () => {
   });
 
   it('종료·가격 변경 예정일 알림 (45일 이내·지난 것)', () => {
-    // 지금 데이터에는 종료 예정 모델이 없어서, 하나를 가정해 넣는다
-    const withRetire = { ...prices, models: [...prices.models, { ...prices.models[0], name: '종료 예정 모델', retiresAt: '2026-10-15' }] };
-    const a = dateAlerts(withRetire, '2026-10-06');
-    expect(a.map((x) => x.label)).toContain('종료 예정 모델');
-    expect(a.some((x) => x.kind === 'price-change')).toBe(false); // 2027-01-01은 아직 45일 밖
-    expect(dateAlerts(prices, '2026-12-01').some((x) => x.kind === 'price-change')).toBe(true);
+    // 실제 데이터의 일정은 계속 바뀌므로 모델 둘을 가정한다
+    const m = { ...prices.models[0], nextPrices: undefined };
+    const next = { from: '2027-01-01', prices: m.prices };
+    const data = { ...prices, models: [{ ...m, name: '종료 예정 모델', retiresAt: '2026-10-15' }, { ...m, name: '가격 변경 모델', nextPrices: next }] };
+    expect(dateAlerts(data, '2026-10-06').map((x) => x.label)).toEqual(['종료 예정 모델']); // 2027-01-01은 아직 45일 밖
+    expect(dateAlerts(data, '2026-12-01').map((x) => x.label)).toEqual(['종료 예정 모델', '가격 변경 모델']);
   });
 
   it('이슈 본문: 일정 → 링크 문제 → 체크리스트 순서', () => {

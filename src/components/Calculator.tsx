@@ -16,7 +16,7 @@ export interface CalculatorData {
 }
 
 const DEFAULT_PRESET_ID = 'daily';
-const DEFAULT_MODEL_ID = 'opus-5-5';
+const DEFAULT_MODEL_ID = 'opus-5-6';
 
 function NumField(props: {
   label: string;

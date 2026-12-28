@@ -19,7 +19,7 @@ export const STALE_DAYS = 35;
 export const ALERT_DAYS = 45;
 
 interface PricesLike {
-  models: { name: string; sourceUrl: string; verifiedAt: string; retiresAt?: string; priceChangesAt?: string }[];
+  models: { name: string; sourceUrl: string; verifiedAt: string; retiresAt?: string; nextPrices?: { from: string } }[];
   plans: { name: string; sourceUrl: string; verifiedAt: string }[];
   vendors: { name: string; apiPricingUrl: string; planPricingUrl: string }[];
 }
@@ -91,7 +91,7 @@ export function dateAlerts(prices: PricesLike, today: string, days = ALERT_DAYS)
   const out: DateAlert[] = [];
   for (const m of prices.models) {
     if (m.retiresAt && daysBetween(today, m.retiresAt) <= days) out.push({ label: m.name, date: m.retiresAt, kind: 'retire' });
-    if (m.priceChangesAt && daysBetween(today, m.priceChangesAt) <= days) out.push({ label: m.name, date: m.priceChangesAt, kind: 'price-change' });
+    if (m.nextPrices && daysBetween(today, m.nextPrices.from) <= days) out.push({ label: m.name, date: m.nextPrices.from, kind: 'price-change' });
   }
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }

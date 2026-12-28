@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '20 8 * * *' # 매일 17:20 KST(태평양 시간 자정 뒤). 예고된 가격 변경, "예정"과 "확인 필요" 표시가 날짜에 맞게 바뀌도록 다시 빌드한다
   workflow_dispatch:
 
 permissions:

@@ -36,7 +36,7 @@ const ModelSchema = z.object({
   longContext: z.object({ thresholdK: z.number().positive(), prices: tokenPrices }).optional(),
   note: z.string().optional(),
   retiresAt: isoDate.optional(), // 지원 종료 예정일 (공식 발표)
-  priceChangesAt: isoDate.optional(), // 가격 변경 예정일 (공식 발표)
+  nextPrices: z.object({ from: isoDate, prices: tokenPrices }).optional(), // 공식 발표된 다음 단가. from부터 applyNextPrices가 적용한다
   sourceUrl: z.url(),
   verifiedAt: isoDate,
 });
@@ -223,7 +223,16 @@ export type UsageValues = z.infer<typeof InputValuesSchema>;
 export type Preset = z.infer<typeof PresetSchema>;
 export type RelatedPost = z.infer<typeof RelatedPostSchema>;
 
-export const prices = PricesSchema.parse(pricesJson);
+/**
+ * 발표된 다음 단가(nextPrices)를 적용일부터 쓴다. 사이트를 매일 다시 빌드하므로(.github/workflows/deploy.yml)
+ * 사람이 데이터를 고치지 않아도 그날 반영된다.
+ */
+export function applyNextPrices(models: Model[], day: string): Model[] {
+  return models.map((m) => (m.nextPrices && m.nextPrices.from <= day ? { ...m, prices: m.nextPrices.prices, nextPrices: undefined } : m));
+}
+
+const rawPrices = PricesSchema.parse(pricesJson);
+export const prices = { ...rawPrices, models: applyNextPrices(rawPrices.models, new Date().toISOString().slice(0, 10)) };
 export const presets = z.array(PresetSchema).min(1).parse(presetsJson);
 export const relatedPosts = z.array(RelatedPostSchema).parse(relatedJson);
 

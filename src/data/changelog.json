@@ -1,17 +1,80 @@
 [
   {
+    "date": "2027-01-12",
+    "kind": "price",
+    "title": "Gemini 4 모델 캐시 쓰기 요금 인상",
+    "detail": "캐시 쓰기가 입력 단가의 1.25배로 오름: Carbon $4 → $5, Neon $3 → $3.75 (100만 토큰당). 캐시 읽기 단가는 그대로",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/caching?hl=ko"
+  },
+  {
     "date": "2027-01-01",
     "kind": "price",
-    "title": "Gemini 3.8 Flash API 가격 2배 인상 예정",
+    "title": "Gemini 3.8 Flash API 가격 2배 인상",
     "detail": "2026년 12월 31일까지 적용 가격 종료: 입력 $0.75 → $1.50, 출력 $3.75 → $7.50, 캐시 읽기 $0.075 → $0.15 (100만 토큰당)",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing?hl=ko"
   },
   {
+    "date": "2026-12-28",
+    "kind": "site",
+    "title": "12월 가격 재확인, 새 모델 반영",
+    "detail": "API 단가·요금제·좌석을 공식 페이지와 대조. Claude Fable 5.2·Opus 5.6·Sonnet 5.6, GPT-6.3 Astra·6.2 Sol, Gemini Carbon·Neon·Helium으로 교체하거나 추가. ChatGPT Pro $200(₩299,000)·$500(₩790,000)과 Business 좌석의 원화 가격 반영. Gemini Enterprise 월간 결제 $30 → $35 정정. 예고된 가격 변경은 이제 그날 자동으로 적용",
+    "sourceUrl": "https://chatgpt.com/ko-KR/pricing/?type=team"
+  },
+  {
+    "date": "2026-12-21",
+    "kind": "price",
+    "title": "Claude Opus 5.6·Sonnet 5.6 출시, 단가는 5.5와 같음",
+    "detail": "Opus 입력 $4·출력 $20, Sonnet 입력 $2·출력 $10 (100만 토큰당)",
+    "sourceUrl": "https://platform.claude.com/docs/ko/about-claude/pricing"
+  },
+  {
+    "date": "2026-12-18",
+    "kind": "price",
+    "title": "Gemini Helium 출시, 입력 $1.50·출력 $7.50",
+    "detail": "캐시 읽기 $0.075. 무료 등급도 있음 (100만 토큰당)",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing?hl=ko"
+  },
+  {
+    "date": "2026-12-15",
+    "kind": "retire",
+    "title": "Gemini 4 Argon 종료, Gemini Carbon으로 자동 연결",
+    "detail": "기존 프로젝트의 요청은 Carbon 단가로 계산되고, 새 프로젝트에서는 쓸 수 없음",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog?hl=ko"
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "price",
+    "title": "GPT-6.3 Astra 출시, 단가는 6.2 Astra와 같음",
+    "detail": "입력 $8·출력 $40·캐시 읽기 $0.40, 272K 초과 시 입력 $16·출력 $60 (100만 토큰당)",
+    "sourceUrl": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
     "date": "2026-12-01",
     "kind": "price",
-    "title": "Gemini 4 Argon API 가격 2배 인상 예정",
-    "detail": "입력 $2 → $4, 출력 $10 → $20, 캐시 읽기 $0.10 → $0.20 (100만 토큰당)",
+    "title": "Gemini 4 Argon·Carbon API 가격 2배 인상",
+    "detail": "출시 할인이 11월 30일에 끝남: 입력 $2 → $4, 출력 $10 → $20, 캐시 읽기 $0.10 → $0.20 (100만 토큰당)",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing?hl=ko"
+  },
+  {
+    "date": "2026-11-18",
+    "kind": "price",
+    "title": "Gemini Neon 출시, 입력 $3·출력 $15",
+    "detail": "캐시 읽기 $0.15 (100만 토큰당)",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing?hl=ko"
+  },
+  {
+    "date": "2026-11-17",
+    "kind": "price",
+    "title": "GPT-6.2 Astra·Sol 출시, Astra 단가 20% 인하",
+    "detail": "Astra 입력 $10 → $8, 출력 $50 → $40, 캐시 읽기 $1 → $0.40. Sol은 6.1과 같음 (100만 토큰당)",
+    "sourceUrl": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+    "date": "2026-11-09",
+    "kind": "price",
+    "title": "Claude Fable 5.2 출시, 5.1보다 20% 쌈",
+    "detail": "입력 $10 → $8, 출력 $50 → $40, 캐시 읽기 $0.25 → $0.20 (100만 토큰당)",
+    "sourceUrl": "https://platform.claude.com/docs/ko/about-claude/pricing"
   },
   {
     "date": "2026-11-06",
